@@ -1,0 +1,13 @@
+#!/bin/sh
+# Installed by agent-init. Checks the commits being pushed before anything leaves this machine.
+# The shared logic lives in ~/agents/review/bin/verify; this file only calls it.
+# `git push --no-verify` skips this file entirely. Only a required check on GitHub can stop that.
+LEVEL=$(sed -n 's/^level *= *"\([a-z]*\)".*/\1/p' .review/config.toml 2>/dev/null)
+[ "$LEVEL" = "light" ] && exit 0
+VERIFY="$HOME/agents/review/bin/verify"
+if [ ! -x "$VERIFY" ]; then
+  echo "pre-push: $VERIFY is missing, push refused. Restore ~/agents/review." >&2
+  exit 1
+fi
+# git writes one line per pushed ref on stdin; verify reads them and checks each pushed commit.
+"$VERIFY" --pre-push --remote-name "$1" --remote-url "$2" || { echo "pre-push: checks failed, push refused. Fix them and push again." >&2; exit 1; }

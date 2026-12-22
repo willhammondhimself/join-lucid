@@ -1,0 +1,32 @@
+# Review settings for this repo. Written by agent-init; edit freely.
+# level: light | standard | strict   runner: local | github (github: no local checks; ci/<branch> on the fork runs Actions, other refs need green checks)
+level = "light"
+base = "main"
+runner = "local"
+
+# Paths where a silent mistake is costly. review-loop and pr-proof will use these (not built yet).
+risky_paths = []
+
+# Files that cannot change what the code does. Every check runs unless EVERY changed file
+# matches this list; then verify reports NOTHING CHECKED. A leading ! takes paths back out.
+safe = [
+  "*.md",
+  "docs/**",
+  "*.png",
+  "*.jpg",
+  "*.jpeg",
+  "*.gif",
+  "*.webp",
+  "*.heic",
+  "*.svg",
+  "*.mp4",
+  "*.mov",
+  "*.m4v",
+  "*.webm",
+  ".review/last-run.json",
+  ".review/results.md",
+]
+
+# Each [[check]] is a shell command run from the repo root; exit code 0 means pass.
+# Optional keys: level = "strict" (run only at that level or higher);
+# when = ["path/**"] (run only when a matching file changed; add by hand only, it can hide breakage).
