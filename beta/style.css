@@ -1,0 +1,73 @@
+@font-face{font-family:Figtree;src:url(vendor/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--ink:#0b1a33;--sky:#93c7f8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 18px/1.5 Figtree,"Avenir Next",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+
+/* Back to front: sky, words behind Beta, the 3D canvas, words in front. */
+#sky{position:fixed;inset:0;z-index:-2;background:var(--sky)}
+#stars{position:absolute;inset:0;opacity:0;background-image:
+  radial-gradient(circle,#fff 1.2px,transparent 1.8px),radial-gradient(circle,#cfe2ff 1px,transparent 1.6px),radial-gradient(circle,#fff .8px,transparent 1.4px);
+  background-size:173px 211px,241px 157px,97px 131px;background-position:20px 40px,90px 10px,50px 70px}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s}
+.ready #stage{opacity:1}
+#wait{position:fixed;left:0;right:0;bottom:12vh;margin:0;text-align:center;font-weight:700;z-index:2}
+.ready #wait{display:none}
+
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,16px);transition:color .4s}
+.dark header{color:#fff}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.04em;text-decoration:none;padding:8px 0}
+#jump{background:var(--ink);color:#fff;padding:11px 20px;font-size:16px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.past #jump{opacity:1;visibility:visible}
+
+section{position:relative;height:200vh}
+section.long{height:340vh}
+.pin{position:sticky;top:0;z-index:3;height:100vh;height:100svh;padding:0 max(5vw,16px);display:flex}
+.words{max-width:470px}
+h1,h2{margin:0;font-weight:900;letter-spacing:-.05em;line-height:.94;text-wrap:balance}
+h1{font-size:clamp(120px,31vw,520px);line-height:.8;letter-spacing:-.07em}
+h2{font-size:clamp(44px,6.2vw,92px)}
+.words p{margin:22px 0 0;font-size:clamp(18px,1.5vw,22px);max-width:32ch;text-wrap:pretty}
+.hero .pin{z-index:0;flex-direction:column;align-items:center;padding-top:clamp(84px,11vh,130px)}
+.hero h1{z-index:0}
+.hero .front{z-index:3;margin-top:-100vh;margin-top:-100svh;justify-content:flex-end;padding-bottom:3.5vh}
+.lead{margin:0 0 12px;font-weight:900;font-size:clamp(22px,2.1vw,30px);line-height:1.1;letter-spacing:-.03em;text-align:center}
+
+.signup{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:min(500px,100%);margin:0 auto}
+.signup label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.signup input,.signup button{height:54px;border:0;border-radius:99px;font:700 17px Figtree,"Avenir Next",system-ui,sans-serif;color:var(--ink)}
+.signup input{flex:1 1 200px;padding:0 24px;background:#fff}
+.signup input::placeholder{color:#5b6980;font-weight:500}
+.signup button{padding:0 26px;background:var(--ink);color:#fff;cursor:pointer}
+.signup button:hover{background:#1c3763}
+.signup button:disabled{opacity:.6;cursor:default}
+.night .signup button{background:#ffc93c;color:var(--ink)}.night .signup button:hover{background:#fff}
+.signup .hint{flex:1 0 100%;margin:0;max-width:none;font-size:16px;text-align:center}
+.top .signup .hint{margin:18px 0 8px;font-size:clamp(18px,1.5vw,22px)}
+.signup .hint.said{font-weight:700}
+.night :focus-visible,.dark header :focus-visible{outline-color:#fff}
+@media(max-height:680px) and (min-width:761px){.lead{display:none}}
+.left .pin{align-items:center;justify-content:flex-start}
+.right .pin{align-items:center;justify-content:flex-end}
+.top .pin{justify-content:center;text-align:center;padding-top:clamp(84px,11vh,120px)}
+.top .words{max-width:900px}.top .words p{margin-inline:auto;max-width:54ch}
+.count b{font-size:44px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.count{font-weight:700}
+.night{color:#fff}
+.button{display:inline-block;padding:15px 28px;border-radius:99px;background:#ffc93c;color:var(--ink);font-weight:700;text-decoration:none}
+.button:hover{background:#fff}
+footer{position:relative;z-index:3;background:#081730;color:#c9dcf6;padding:36px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;font-size:16px}
+footer p{margin:0}footer a{margin-left:12px}
+
+@media(max-width:760px){
+  .left .pin,.right .pin{align-items:flex-start;justify-content:flex-start;padding-top:84px}
+  .words p{margin-top:14px;max-width:34ch}
+  .count b{font-size:30px}
+  .signup input,.signup button{flex:1 1 100%}
+  h1{font-size:36vw}
+  /* Quiet the wall behind the words. */
+  #scrub .pin::before,#tries .pin::before{content:"";position:absolute;inset:0 0 auto;height:44%;z-index:-1;background:linear-gradient(#5aa7f0 72%,#5aa7f000)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#stage{transition:none}}

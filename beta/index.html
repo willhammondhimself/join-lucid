@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lucid early access</title>
+<meta name="description" content="Film your climb. See every move. Get early access to Lucid for iPhone.">
+<meta property="og:title" content="Lucid early access">
+<meta property="og:description" content="Film your climb. See every move.">
+<meta property="og:image" content="https://willhammondhimself.github.io/join-lucid/beta/share.jpg">
+<meta property="og:url" content="https://willhammondhimself.github.io/join-lucid/beta/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A sign-up page for early access to Lucid, an iPhone app for climbing videos: one email field at the start and again at the end. A fuzzy orange climber with long bendy arms and legs holds two phones, then climbs a wall as you scroll. Bright sky blue and marigold, very large black headlines, ends at night. 3D scroll-animated waitlist, landing page, coming soon page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="vendor/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{
+  "three":"./vendor/three.module.min.js"
+}}
+</script>
+</head>
+<!-- data-signup saves an email to Lucid's waitlist. data-key is a publishable key: it can add an address, not read the list. With data-signup empty, the form says nothing was saved. -->
+<body data-signup="https://bbpmaidnbxvbekzmyygt.supabase.co/rest/v1/rpc/lucid_join" data-key="sb_publishable_CK7ANp5BOxafSR9FmhNPCw_zp-c1Eb5">
+<div id="sky" aria-hidden="true"><i id="stars"></i></div>
+
+<header>
+  <a class="logo" href="#top">Lucid</a>
+  <a class="button" id="jump" href="#end">Get early access</a>
+</header>
+
+<main>
+  <section id="top" class="hero" data-scene>
+    <div class="pin">
+      <h1>Lucid.</h1>
+    </div>
+    <div class="pin front"><div class="join">
+      <p class="lead">Film your climb. See every move.</p>
+      <form class="signup" novalidate>
+        <label for="email-top">Your email</label>
+        <input id="email-top" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required aria-describedby="hint-top">
+        <button>Get early access</button>
+        <p class="hint" id="hint-top" role="status">We'll email you when you can try it on iPhone.</p>
+      </form>
+    </div></div>
+  </section>
+
+  <section id="moves" class="left" data-scene>
+    <div class="pin"><div class="words">
+      <h2>Every move, marked.</h2>
+      <p>Lucid finds the moves in your video. Jump to the one you fell off.</p>
+    </div></div>
+  </section>
+
+  <section id="scrub" class="right long" data-scene>
+    <div class="pin"><div class="words">
+      <h2>Keep scrolling. Beta keeps climbing.</h2>
+      <p>Go forward, go back, stop on the reach that matters.</p>
+      <p class="count"><b id="move">1</b> of <span id="moves-total">9</span> moves</p>
+    </div></div>
+  </section>
+
+  <section id="tries" class="left long" data-scene>
+    <div class="pin"><div class="words">
+      <h2>Two tries, one move apart.</h2>
+      <p>Line up a fall with a send and see where they split.</p>
+    </div></div>
+  </section>
+
+  <section id="climbs" class="top" data-scene>
+    <div class="pin"><div class="words">
+      <h2>Every climb, kept.</h2>
+      <p>Your films and tries stay with the climb.</p>
+    </div></div>
+  </section>
+
+  <section id="end" class="top night" data-scene>
+    <div class="pin"><div class="words">
+      <h2>Ready to send?</h2>
+      <form class="signup" novalidate>
+        <label for="email-end">Your email</label>
+        <p class="hint" id="hint-end" role="status">We'll email you when you can try it on iPhone.</p>
+        <input id="email-end" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required aria-describedby="hint-end">
+        <button>Get early access</button>
+      </form>
+    </div></div>
+  </section>
+</main>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<p id="wait" role="status">Beta is chalking up</p>
+
+<footer>
+  <p>Lucid is made by Will Hammond. Phone screens show made-up samples.</p>
+  <p>We'll only email you about Lucid. <a href="https://willhammondhimself.github.io/lucid-privacy/#waitlist">Privacy</a> <a href="https://willhammondhimself.github.io/lucid-privacy/support.html">Support</a></p>
+</footer>
+
+<script src="signup.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
