@@ -14,7 +14,7 @@ const FIRST = 5, LEGS = 6, STAND = 1.98;
 
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('#stage'), alpha: true, antialias: true, powerPreference: 'high-performance' }); } catch (e) {
-  $('#wait').textContent = 'This page needs 3D graphics, and this browser has them off.'; throw e;
+  document.body.classList.add('flat'); throw e;                     // no 3D here: keep the still picture
 }
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.02;
@@ -186,7 +186,8 @@ function frame(y, time, dt) {
   apply(s, time, dt); renderer.render(scene, camera);
 }
 
-// Beta's film: real renders of the climb, used as pictures inside the phone screens.
+// Beta's film: renders of the climb, used as pictures inside the phone screens.
+// `film` made film.webp. The page loads that file, because rendering it here kept phones waiting.
 async function film() {
   const w = 540, h = 1170, stills = [], path = []; renderer.setPixelRatio(1); renderer.setSize(w, h, false);
   for (let i = 0; i < MOVES; i++) {
@@ -201,8 +202,12 @@ async function film() {
 
 $('#moves-total').textContent = MOVES;
 await Promise.race([document.fonts.load('900 40px Figtree').then(() => document.fonts.load('700 24px Figtree')), new Promise(r => setTimeout(r, 2500))]);
-screens = new Screens(await film());
+const strip = new Image(); strip.src = 'film.webp'; await strip.decode();
+screens = new Screens({ stills: Array.from({ length: MOVES }, (_, i) => {
+  const c = document.createElement('canvas'), w = strip.width / MOVES; c.width = 540; c.height = 1170; c.getContext('2d').drawImage(strip, i * w, 0, w, strip.height, 0, 0, 540, 1170); return c;
+}) });
 size(); addEventListener('resize', size);
+pal.show(true); await renderer.compileAsync(scene, camera); frame(scrollY, 0, 0);   // off the main thread where the phone can
 let y = scrollY, last = performance.now(), run = true, slow = 0, seen = 0, cuts = 0;
 const tick = now => {
   if (!run) return;
@@ -216,5 +221,5 @@ const tick = now => {
 };
 document.body.classList.add('ready');
 // For checks and filming: stop the clock, then draw any scroll place at any time.
-window.beta = { stop() { run = false; }, draw(at, time = 1, dt = 0) { frame(at, time, dt); }, secs, info: renderer.info };
+window.beta = { stop() { run = false; }, draw(at, time = 1, dt = 0) { frame(at, time, dt); }, secs, info: renderer.info, film };
 requestAnimationFrame(tick);

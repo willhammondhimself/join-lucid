@@ -42,8 +42,7 @@ void partAt(out vec3 p, out vec3 n){
   }
 }`;
 
-let made = 0;
-const inject = (mat, vertexHead, normalCode, positionCode, fragment, uniforms) => {
+const inject = (id, mat, vertexHead, normalCode, positionCode, fragment, uniforms) => {
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, uniforms);
     s.vertexShader = s.vertexShader
@@ -56,8 +55,9 @@ const inject = (mat, vertexHead, normalCode, positionCode, fragment, uniforms) =
         .replace('#include <color_fragment>', fragment);
     }
   };
-  // three.js reuses a program when this function reads the same, so name each one.
-  const id = 'fur' + made++; mat.customProgramCacheKey = () => id;
+  // three.js reuses a program when this function reads the same, so name each kind.
+  // Both climbers share the three programs, which halves the wait on a phone.
+  mat.customProgramCacheKey = () => id;
   return mat;
 };
 
@@ -243,11 +243,11 @@ export class Creature {
       uThick: { value: Math.sqrt(70000 / hairs) * B.thick }, uPear: { value: B.pear }, uCrown: { value: B.crown }, uFur: { value: new THREE.Vector4(...B.fur) },
     };
     const deform = ['', 'vec3 pP; vec3 pN; partAt(pP, pN); vec3 objectNormal = pN;', 'vec3 transformed = pP;'];
-    const skin = new THREE.Mesh(skinGeometry(B.area), inject(new THREE.MeshStandardMaterial({ color: new THREE.Color(root).lerp(new THREE.Color(mid), .35), roughness: 1, side: THREE.DoubleSide }), ...deform, null, U));
-    skin.customDepthMaterial = inject(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }), '', '', 'vec3 pP; vec3 pN; partAt(pP, pN); vec3 transformed = pP + pN * .07;', null, U);
+    const skin = new THREE.Mesh(skinGeometry(B.area), inject('skin', new THREE.MeshStandardMaterial({ color: new THREE.Color(root).lerp(new THREE.Color(mid), .35), roughness: 1, side: THREE.DoubleSide }), ...deform, null, U));
+    skin.customDepthMaterial = inject('shadow', new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }), '', '', 'vec3 pP; vec3 pN; partAt(pP, pN); vec3 transformed = pP + pN * .07;', null, U);
     skin.castShadow = true; skin.receiveShadow = true; skin.frustumCulled = false;
 
-    const fur = new THREE.Mesh(strandGeometry(hairs, rand, B.area), inject(
+    const fur = new THREE.Mesh(strandGeometry(hairs, rand, B.area), inject('fur',
       new THREE.MeshStandardMaterial({ roughness: .62, side: THREE.DoubleSide }), `
       attribute vec4 aRnd; varying float vH; varying float vR; varying float vTone;
       uniform float uTime, uThick, uCrown; uniform vec3 uLag; uniform vec4 uFur;`, `

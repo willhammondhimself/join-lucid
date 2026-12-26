@@ -13,8 +13,12 @@ a{color:inherit}
   background-size:173px 211px,241px 157px,97px 131px;background-position:20px 40px,90px 10px,50px 70px}
 #stage{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s}
 .ready #stage{opacity:1}
-#wait{position:fixed;left:0;right:0;bottom:12vh;margin:0;text-align:center;font-weight:700;z-index:2}
-.ready #wait{display:none}
+/* Same framing as the 3D camera: it fits the width on a tall screen and the height on a wide one. */
+#still{position:absolute;top:50%;left:50%;width:100vw;height:auto;transform:translate(-50%,-50%)}
+@media(min-aspect-ratio:95/100){#still{width:auto;height:100vh;height:100svh}}
+.ready #still{visibility:hidden;transition:visibility 0s .6s}
+/* No 3D: the words and the still picture make a plain page. */
+.flat section[data-scene]{height:100vh;height:100svh}.flat .pin::before{display:none}.flat .night{background:#0b1d42}
 
 header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,16px);transition:color .4s}
 .dark header{color:#fff}
@@ -30,7 +34,7 @@ h1,h2{margin:0;font-weight:900;letter-spacing:-.05em;line-height:.94;text-wrap:b
 h1{font-size:clamp(120px,31vw,520px);line-height:.8;letter-spacing:-.07em}
 h2{font-size:clamp(44px,6.2vw,92px)}
 .words p{margin:22px 0 0;font-size:clamp(18px,1.5vw,22px);max-width:32ch;text-wrap:pretty}
-.hero .pin{z-index:0;flex-direction:column;align-items:center;padding-top:clamp(84px,11vh,130px)}
+.hero .pin{overflow:clip;z-index:0;flex-direction:column;align-items:center;padding-top:clamp(84px,11vh,130px)}
 .hero h1{z-index:0}
 .hero .front{z-index:3;margin-top:-100vh;margin-top:-100svh;justify-content:flex-end;padding-bottom:3.5vh}
 .lead{margin:0 0 12px;font-weight:900;font-size:clamp(22px,2.1vw,30px);line-height:1.1;letter-spacing:-.03em;text-align:center}

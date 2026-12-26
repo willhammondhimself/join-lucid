@@ -18,6 +18,12 @@
   "three":"./vendor/three.module.min.js"
 }}
 </script>
+<link rel="modulepreload" href="main.js">
+<link rel="modulepreload" href="creature.js">
+<link rel="modulepreload" href="props.js">
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/three.core.min.js">
+<link rel="preload" href="film.webp" as="image">
 </head>
 <!-- data-signup saves an email to Lucid's waitlist. data-key is a publishable key: it can add an address, not read the list. With data-signup empty, the form says nothing was saved. -->
 <body data-signup="https://bbpmaidnbxvbekzmyygt.supabase.co/rest/v1/rpc/lucid_join" data-key="sb_publishable_CK7ANp5BOxafSR9FmhNPCw_zp-c1Eb5">
@@ -32,6 +38,11 @@
   <section id="top" class="hero" data-scene>
     <div class="pin">
       <h1>Lucid.</h1>
+      <!-- Beta in the same place, shown until the live 3D takes over. -->
+      <picture>
+        <source media="(min-aspect-ratio:95/100)" srcset="still-wide.webp" width="1920" height="1080">
+        <img id="still" src="still-tall.webp" width="780" height="1688" fetchpriority="high" alt="Beta, a fuzzy orange climber with a headband and a chalk bag, holding two phones that show Lucid.">
+      </picture>
     </div>
     <div class="pin front"><div class="join">
       <p class="lead">Film your climb. See every move.</p>
@@ -87,7 +98,6 @@
 </main>
 
 <canvas id="stage" aria-hidden="true"></canvas>
-<p id="wait" role="status">Beta is chalking up</p>
 
 <footer>
   <p>Lucid is made by Will Hammond. Phone screens show made-up samples.</p>
